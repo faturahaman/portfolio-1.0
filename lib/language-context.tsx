@@ -1,8 +1,7 @@
 'use client'
 
-import React, { createContext, startTransition, useCallback, useContext, useMemo, useState } from 'react'
+import React, { createContext, useCallback, useContext, useMemo, useState } from 'react'
 import { t as translate, LanguageCode } from '@/lib/translations'
-import { useRouter } from 'next/navigation'
 import { setLanguageCookie } from '@/app/actions'
 
 type Language = LanguageCode
@@ -24,7 +23,6 @@ const LanguageContext = createContext<LanguageContextType>(defaultContextValue)
 
 export function LanguageProvider({ children, initialLanguage = 'en' }: { children: React.ReactNode, initialLanguage?: Language }) {
   const [language, setLanguageState] = useState<Language>(initialLanguage)
-  const router = useRouter()
 
   const setLanguage = useCallback(async (lang: Language) => {
     // Optimistic UI update
@@ -33,16 +31,16 @@ export function LanguageProvider({ children, initialLanguage = 'en' }: { childre
       document.documentElement.lang = lang
     }
 
-    // Set cookie on server
-    await setLanguageCookie(lang)
-
-    // Refresh Server Components without losing client state. Required because
-    // the section components translate on the server via getT(). Kept inside a
-    // transition so the swap streams in rather than flashing a fallback.
-    startTransition(() => {
-      router.refresh()
-    })
-  }, [router])
+    // Setting a cookie in a Server Action also returns the updated Server
+    // Components. A separate router.refresh() would request the same tree twice.
+    try {
+      await setLanguageCookie(lang)
+    } catch (error) {
+      setLanguageState(language)
+      document.documentElement.lang = language
+      throw error
+    }
+  }, [language])
 
   const t = useCallback((path: string) => translate(path, language), [language])
 

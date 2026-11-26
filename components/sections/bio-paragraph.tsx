@@ -1,11 +1,12 @@
 "use client"
 
-import { useState } from "react"
+import { useId, useState } from "react"
 import { ChevronDown, ChevronUp } from "lucide-react"
 import { useLanguage } from "@/lib/language-context"
 
 export function BioParagraph() {
   const [expanded, setExpanded] = useState(false)
+  const bioId = useId()
   const { t } = useLanguage()
 
   return (
@@ -17,12 +18,14 @@ export function BioParagraph() {
 
       {/* Mobile: collapsed by default */}
       <div className="sm:hidden">
-        <p className="text-base text-gray-600 dark:text-gray-300 leading-7">
+        <p id={bioId} className="text-base text-gray-600 dark:text-gray-300 leading-7">
           {expanded ? t("hero.bioFull") : t("hero.bioShort")}
         </p>
         <button
           onClick={() => setExpanded(!expanded)}
-          className="mt-2 flex items-center gap-1 text-sm font-medium text-gray-900 dark:text-white"
+          aria-expanded={expanded}
+          aria-controls={bioId}
+          className="mt-2 min-h-11 flex items-center gap-1 text-sm font-medium text-gray-900 dark:text-white"
         >
           {expanded ? (
             <>

@@ -1,11 +1,11 @@
-import { PROFILE } from "@/data/resume"
+import { ContactActions } from "@/components/ui/contact-actions"
 import { getT } from "@/lib/server-language"
 
 export async function VeCtaSection() {
   const t = await getT()
 
   return (
-    <section className="py-16 sm:py-20 text-center px-2">
+    <section className="contact-section">
       <p className="reveal-child reveal-delay-1 text-xs font-semibold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-4">
         {t("videoEditor.ctaSubtitle")}
       </p>
@@ -16,12 +16,7 @@ export async function VeCtaSection() {
         {t("videoEditor.ctaDescription")}
       </p>
       <div className="reveal-child reveal-delay-4">
-        <a
-          href={`mailto:${PROFILE.email}`}
-          className="inline-block bg-black dark:bg-white text-white dark:text-black px-7 sm:px-8 py-3 sm:py-3.5 rounded-full text-sm sm:text-base font-medium hover:bg-gray-800 dark:hover:bg-gray-200 transition-colors"
-        >
-          {t("videoEditor.ctaGetInTouch")}
-        </a>
+        <ContactActions label={t("videoEditor.ctaGetInTouch")} />
       </div>
     </section>
   )

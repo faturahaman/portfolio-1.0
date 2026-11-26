@@ -118,7 +118,7 @@ const breadcrumbSchema = {
 
 export default function VideoEditorPage() {
   return (
-    <div className="relative z-10 min-h-screen bg-white/90 dark:bg-[#111111]/90 text-[#242424] dark:text-[#ededed] font-sans transition-colors duration-300">
+    <div className="portfolio-shell min-h-screen">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(videoServiceSchema) }}
@@ -128,12 +128,12 @@ export default function VideoEditorPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
 
-      <a href="#about" className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 z-[60] bg-black text-white px-4 py-2 rounded-md font-bold">
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 z-[60] bg-black text-white px-4 py-2 rounded-md font-bold">
         Skip to content
       </a>
       <Navbar />
 
-      <main id="main-content" className="relative max-w-4xl mx-auto px-4 sm:px-6">
+      <main tabIndex={-1} id="main-content" className="content-shell">
         <div className="scroll-fade-section">
           <VeHero />
         </div>

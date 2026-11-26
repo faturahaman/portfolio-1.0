@@ -51,7 +51,7 @@ const EXPERIENCE_ID: ExperienceEntry[] = [
 
 function ExperienceItem({ entry }: { entry: ExperienceEntry }) {
   return (
-    <article className="reveal-child">
+    <article className="reveal-child experience-item">
       <div className="flex flex-col gap-0.5 mb-1">
         <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
           <h3 className="text-lg sm:text-xl font-bold leading-snug">{entry.title}</h3>

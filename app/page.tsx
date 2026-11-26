@@ -1,7 +1,9 @@
 import dynamic from "next/dynamic"
+import { Suspense } from "react"
 import { Navbar } from "@/components/layout/navbar"
 import { HeroSection } from "@/components/sections/hero-section"
 import { StatsSection } from "@/components/sections/stats-section"
+import { SelectedWorkSection } from "@/components/sections/selected-work-section"
 import { ExperienceSection } from "@/components/sections/experience-section"
 import { SkillsSection } from "@/components/sections/skills-section"
 import { EducationSection } from "@/components/sections/education-section"
@@ -26,18 +28,23 @@ const ProjectsSection = dynamic(() =>
 
 export default function Home() {
   return (
-    <div className="relative z-10 min-h-screen bg-white/90 dark:bg-[#111111]/90 text-[#242424] dark:text-[#ededed] font-sans transition-colors duration-300">
-      <a href="#about" className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 z-[60] bg-black text-white px-4 py-2 rounded-md font-bold">
+    <div className="portfolio-shell min-h-screen">
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 z-[60] bg-black text-white px-4 py-2 rounded-md font-bold">
         Skip to content
       </a>
       <Navbar />
 
-      <main id="main-content" className="relative max-w-4xl mx-auto px-4 sm:px-6">
+      <main tabIndex={-1} id="main-content" className="content-shell">
         <div className="scroll-fade-section">
           <HeroSection />
         </div>
         <div className="scroll-fade-section">
           <StatsSection />
+        </div>
+        <div className="scroll-fade-section">
+          <Suspense fallback={<section id="selected-work" className="min-h-[700px] py-20" aria-busy="true" aria-label="Loading selected work"><div className="h-10 w-64 rounded bg-gray-100 dark:bg-gray-800 animate-pulse" /></section>}>
+            <SelectedWorkSection />
+          </Suspense>
         </div>
         <div className="scroll-fade-section">
           <ExperienceSection />

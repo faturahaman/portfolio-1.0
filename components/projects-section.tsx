@@ -1,12 +1,13 @@
 "use client"
 
-import { memo, useCallback, useEffect, useState, Suspense } from "react"
+import { memo, useCallback, useEffect, useRef, useState, Suspense } from "react"
 import { useGithubStore, type GithubRepo } from "@/store/github"
 import { Star, GitFork, AlertCircle, RefreshCw, Globe, ChevronLeft, ChevronRight } from "lucide-react"
 import { useLanguage } from "@/lib/language-context"
-import { LANG_COLORS, timeAgo, buildPageNumbers } from "@/lib/github-utils"
+import { timeAgo, buildPageNumbers } from "@/lib/github-utils"
 
 import dynamic from "next/dynamic"
+import * as m from "motion/react-m"
 
 // Dynamically import RepoModal only when needed to reduce initial bundle
 const RepoModal = dynamic(() =>
@@ -61,12 +62,11 @@ const RepoCard = memo(function RepoCard({
     })
   }, [repo, isReadmeFetched, fetchReadme])
 
-  const langColor = repo.language ? LANG_COLORS[repo.language] ?? "#8b949e" : null
   const showCover = Boolean(coverImage) && coverImage !== failedCover
 
   return (
     <div
-      className="group flex flex-row items-stretch w-full gap-4
+      className="project-card group flex flex-row items-stretch w-full gap-4
         py-5 cursor-pointer
         border-b border-gray-100 dark:border-gray-800/60
         hover:border-gray-200 dark:hover:border-gray-700
@@ -75,7 +75,7 @@ const RepoCard = memo(function RepoCard({
       role="button"
       tabIndex={0}
       onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") {
+        if (e.target === e.currentTarget && (e.key === "Enter" || e.key === " ")) {
           // Without this, Space scrolls the page as well as opening the modal.
           e.preventDefault()
           onSelect(repo)
@@ -127,7 +127,7 @@ const RepoCard = memo(function RepoCard({
               <span className="flex items-center gap-1.5">
                 <span
                   className="w-2 h-2 rounded-full flex-shrink-0"
-                  style={{ backgroundColor: langColor ?? "#8b949e" }}
+                  style={{ backgroundColor: "currentColor" }}
                 />
                 {repo.language}
               </span>
@@ -170,8 +170,7 @@ const RepoCard = memo(function RepoCard({
               alt=""
               aria-hidden="true"
               className="absolute inset-0 w-full h-full object-cover
-                transition-transform duration-500 ease-out
-                group-hover:scale-105"
+                project-cover"
               onError={() => setFailedCover(coverImage ?? null)}
               loading="lazy"
               decoding="async"
@@ -227,6 +226,7 @@ function RepoSkeleton() {
 
 export function ProjectsSection() {
   const { t } = useLanguage()
+  const sectionRef = useRef<HTMLElement>(null)
 
   const repos = useGithubStore((s) => s.repos)
   const reposFetched = useGithubStore((s) => s.reposFetched)
@@ -244,12 +244,30 @@ export function ProjectsSection() {
   const start = (currentPage - 1) * PER_PAGE
   const visible = repos.slice(start, start + PER_PAGE)
 
-  useEffect(() => { fetchRepos() }, [fetchRepos])
+  useEffect(() => {
+    if (reposFetched) return
+    const section = sectionRef.current
+    if (!section || typeof IntersectionObserver === "undefined") {
+      void fetchRepos()
+      return
+    }
+
+    // Start shortly before the section is visible, rather than competing with
+    // the hero on every visit. Covers only start once these repos have loaded.
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return
+      observer.disconnect()
+      void fetchRepos()
+    }, { rootMargin: "600px 0px" })
+    observer.observe(section)
+    return () => observer.disconnect()
+  }, [fetchRepos, reposFetched])
 
   const goTo = useCallback((p: number) => {
     setPage(p)
     // Scroll section back into view smoothly
-    document.getElementById("projects")?.scrollIntoView({ behavior: "smooth", block: "start" })
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    document.getElementById("projects")?.scrollIntoView({ behavior: reducedMotion ? "instant" : "smooth", block: "start" })
   }, [])
 
   const handleSelect = useCallback((repo: GithubRepo) => setSelectedRepo(repo), [])
@@ -261,7 +279,7 @@ export function ProjectsSection() {
   const isEmpty = reposFetched && repos.length === 0
 
   return (
-    <section id="projects" className="py-16 border-b border-gray-200 dark:border-gray-800">
+    <section ref={sectionRef} id="projects" className="py-16 border-b border-gray-200 dark:border-gray-800">
       <div className="flex items-baseline justify-between mb-10">
         <h2 className="text-xs font-semibold uppercase tracking-widest text-gray-500 dark:text-gray-400">
           {t("projects.title")}
@@ -304,7 +322,7 @@ export function ProjectsSection() {
       {/* Repo grid */}
       {!isLoading && !reposError && repos.length > 0 && (
         <>
-          <div className="flex flex-col">
+          <m.div key={currentPage} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col">
             {visible.map((repo) => (
               <RepoCard
                 key={repo.id}
@@ -313,7 +331,7 @@ export function ProjectsSection() {
                 t={t}
               />
             ))}
-          </div>
+          </m.div>
 
           {/* ── Pagination ── */}
           {totalPages > 1 && (

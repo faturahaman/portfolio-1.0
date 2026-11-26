@@ -2,12 +2,14 @@
 
 import { useCallback, useEffect, useRef, useState } from "react"
 import { createPortal } from "react-dom"
+import * as m from "motion/react-m"
+import { useReducedMotion } from "motion/react"
 import ReactMarkdown from "react-markdown"
 import remarkGfm from "remark-gfm"
 import { useGithubStore, type GithubRepo } from "@/store/github"
 import { X, Star, GitFork, ExternalLink, Globe } from "lucide-react"
 import { getCombinedAltText, altTexts } from "@/lib/alt-text"
-import { LANG_COLORS, timeAgo } from "@/lib/github-utils"
+import { timeAgo } from "@/lib/github-utils"
 import { useLanguage } from "@/lib/language-context"
 import { lockBodyScroll } from "@/lib/scroll-lock"
 
@@ -35,17 +37,15 @@ export function RepoModal({ repo, onClose }: RepoModalProps) {
   const loading = readme === undefined
 
   const [failedCoverImage, setFailedCoverImage] = useState<string | null>(null)
-  const [isOpen, setIsOpen] = useState(false)
+  const [closing, setClosing] = useState(false)
+  const reducedMotion = useReducedMotion()
 
   const overlayRef = useRef<HTMLDivElement>(null)
   const dialogRef = useRef<HTMLDivElement>(null)
-  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   const handleClose = useCallback(() => {
-    if (closeTimerRef.current) return
-    setIsOpen(false)
-    closeTimerRef.current = setTimeout(onClose, 300)
-  }, [onClose])
+    setClosing(true)
+  }, [])
 
   useEffect(() => {
     fetchReadme(repo)
@@ -55,7 +55,6 @@ export function RepoModal({ repo, onClose }: RepoModalProps) {
     const releaseScroll = lockBodyScroll()
     return () => {
       releaseScroll()
-      if (closeTimerRef.current) clearTimeout(closeTimerRef.current)
     }
   }, [])
 
@@ -100,41 +99,36 @@ export function RepoModal({ repo, onClose }: RepoModalProps) {
     return () => window.removeEventListener("keydown", handler)
   }, [handleClose])
 
-  useEffect(() => {
-    const frame = requestAnimationFrame(() => setIsOpen(true))
-    return () => cancelAnimationFrame(frame)
-  }, [])
-
   const handleOverlayClick = (e: React.MouseEvent) => {
     if (e.target === overlayRef.current) handleClose()
   }
 
-  const langColor = repo.language ? LANG_COLORS[repo.language] ?? "#8b949e" : null
   const showCover = coverImage && coverImage !== failedCoverImage
 
   const modalContent = (
-    <div
+    <m.div
       ref={overlayRef}
       onClick={handleOverlayClick}
-      className={`fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/40 dark:bg-black/80 backdrop-blur-sm transition-opacity duration-300 ease-out motion-reduce:transition-none ${
-        isOpen ? "opacity-100" : "opacity-0"
-      }`}
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-6 bg-black/40 dark:bg-black/70"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: closing ? 0 : 1 }}
+      transition={{ duration: reducedMotion ? 0 : 0.2 }}
+      onAnimationComplete={() => { if (closing) onClose() }}
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title"
     >
-      <div
+      <m.div
         ref={dialogRef}
-        className={`relative w-full sm:max-w-[1100px] h-[92dvh] sm:h-[88dvh] bg-white dark:bg-[#121212] rounded-t-2xl sm:rounded-2xl shadow-2xl flex flex-col sm:flex-row overflow-hidden will-change-transform transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
-          isOpen
-            ? "translate-y-0 scale-100 opacity-100"
-            : "translate-y-8 sm:translate-y-4 sm:scale-[0.98] opacity-0"
-        }`}
+        className="relative w-full sm:max-w-[1100px] h-[92dvh] sm:h-[88dvh] bg-white dark:bg-[#121212] rounded-t-lg sm:rounded-lg shadow-2xl flex flex-col sm:flex-row overflow-hidden"
+        initial={{ y: reducedMotion ? 0 : 20 }}
+        animate={{ y: closing && !reducedMotion ? 12 : 0 }}
+        transition={{ duration: reducedMotion ? 0 : 0.25, ease: [0.22, 1, 0.36, 1] }}
       >
         {/* ── Close button ── */}
         <button
           onClick={handleClose}
-          className="absolute top-3 right-3 sm:top-4 sm:right-4 z-20 w-8 h-8 flex items-center justify-center rounded-full text-gray-500 hover:bg-gray-200 dark:hover:bg-gray-800 hover:text-black dark:hover:text-white transition-colors bg-white/80 dark:bg-[#121212]/80 backdrop-blur-md shadow-sm sm:shadow-none"
+          className="absolute top-3 right-3 sm:top-4 sm:right-4 z-20 w-11 h-11 flex items-center justify-center rounded-full text-gray-500 hover:bg-gray-200 dark:hover:bg-gray-800 hover:text-black dark:hover:text-white transition-colors bg-white/80 dark:bg-[#121212]/80 shadow-sm sm:shadow-none"
           aria-label="Close modal"
         >
           <X className="w-4 h-4" />
@@ -150,7 +144,7 @@ export function RepoModal({ repo, onClose }: RepoModalProps) {
               <img
                 src={coverImage}
                 alt={getCombinedAltText(altTexts.repositoryPreview(repo.name))}
-                className="w-full h-32 sm:h-48 object-cover"
+                className="project-cover w-full h-32 sm:h-48 object-cover"
                 onError={() => setFailedCoverImage(coverImage)}
               />
             </div>
@@ -182,7 +176,7 @@ export function RepoModal({ repo, onClose }: RepoModalProps) {
                 <span className="flex items-center gap-1.5 font-medium">
                   <span
                     className="w-2.5 h-2.5 rounded-full flex-shrink-0"
-                    style={{ backgroundColor: langColor ?? "#8b949e" }}
+                    style={{ backgroundColor: "currentColor" }}
                   />
                   {repo.language}
                 </span>
@@ -245,7 +239,7 @@ export function RepoModal({ repo, onClose }: RepoModalProps) {
 
         {/* ── RIGHT: README (Medium Style) ── */}
         <div className="flex-1 min-h-0 min-w-0 flex flex-col bg-white dark:bg-[#121212]">
-          <div className="px-6 sm:px-10 py-5 border-b border-gray-100 dark:border-gray-800/60 flex-shrink-0 bg-white/80 dark:bg-[#121212]/80 backdrop-blur-md sticky top-0 z-10">
+          <div className="px-6 sm:px-10 py-5 border-b border-gray-100 dark:border-gray-800/60 flex-shrink-0 bg-white/80 dark:bg-[#121212]/80 sticky top-0 z-10">
             <span className="text-[11px] font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest flex items-center gap-2">
               {t("projects.readme")}.md
             </span>
@@ -320,8 +314,8 @@ export function RepoModal({ repo, onClose }: RepoModalProps) {
             )}
           </div>
         </div>
-      </div>
-    </div>
+      </m.div>
+    </m.div>
   )
 
   return createPortal(modalContent, document.body)

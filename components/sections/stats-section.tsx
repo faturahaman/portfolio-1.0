@@ -11,7 +11,7 @@ export async function StatsSection() {
   ]
 
   return (
-    <section className="py-10 sm:py-12 border-b border-gray-200 dark:border-gray-800">
+    <section className="stats-section">
       <div className="grid grid-cols-3 gap-4 sm:gap-8">
         {translatedStats.map(({ value, label }, idx) => (
           <div key={label} className={`reveal-child reveal-delay-${idx + 1} text-center sm:text-left`}>

@@ -3,16 +3,11 @@ import "./globals.css";
 import { getServerLanguage } from "@/lib/server-language";
 import { ThemeProvider } from "@/components/theme-provider";
 import { LanguageProvider } from "@/lib/language-context";
-import { ParallaxScene } from "@/components/parallax-scene";
+import { MotionProvider } from "@/components/motion-provider";
 import { ScrollProgressBar } from "@/components/scroll-progress-bar";
 import { BASE_URL, OG_IMAGE } from "@/lib/site";
 
-// No webfont. The site renders in Times New Roman, which ships with Windows,
-// macOS, iOS and Android, so there is nothing to download, no FOUT, and no
-// layout shift when a font swaps in. `--font-sans` is defined once, in
-// globals.css. (This file used to also load Outfit from Google Fonts under the
-// *same* variable name, which is what actually won the cascade — see
-// PERFORMANCE_OPTIMIZATIONS.md.)
+// System fonts keep first paint independent of external font requests.
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -323,17 +318,17 @@ const breadcrumbSchema = {
 // paints first, so any disagreement between the two shows up as a reflow.
 const criticalCSS = `
   :root {
-    --background: #ffffff;
-    --foreground: #242424;
+    --background: #fafafa;
+    --foreground: #202020;
   }
   .dark {
     --background: #111111;
-    --foreground: #ededed;
+    --foreground: #eeeeee;
   }
   body {
     background: var(--background);
     color: var(--foreground);
-    font-family: "Times New Roman", Times, serif;
+    font-family: Arial, Helvetica, sans-serif;
     margin: 0;
     padding: 0;
   }
@@ -375,15 +370,10 @@ export default async function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: jsEnabledFlag }} />
 
         {/*
-          No manual preload for the avatar: <Image priority> emits its own
+          No manual preload for the avatar: <Image preload> emits its own
           preload pointing at /_next/image?url=… . A hand-written preload of the
           raw /avatar.webp downloads a file the page never actually requests.
         */}
-
-        {/* Warm up the GitHub hosts the projects section hits on mount.
-            preconnect (DNS + TCP + TLS) rather than dns-prefetch (DNS only). */}
-        <link rel="preconnect" href="https://api.github.com" />
-        <link rel="preconnect" href="https://raw.githubusercontent.com" />
 
         {/* JSON-LD: Person — core entity for Knowledge Panel */}
         <script
@@ -410,7 +400,6 @@ export default async function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col">
-        <ParallaxScene />
         <ScrollProgressBar />
         <LanguageProvider initialLanguage={lang}>
           <ThemeProvider
@@ -419,7 +408,7 @@ export default async function RootLayout({
             enableSystem
             disableTransitionOnChange={false}
           >
-            {children}
+            <MotionProvider>{children}</MotionProvider>
           </ThemeProvider>
         </LanguageProvider>
       </body>

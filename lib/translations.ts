@@ -84,6 +84,7 @@ export const translations = {
     ctaGetInTouch: { en: 'Get in touch', id: 'Hubungi Saya' },
   },
   hero: {
+    viewWork: { en: 'Explore selected work', id: 'Jelajahi karya pilihan' },
     availableForWork: { en: 'Available for work', id: 'Siap untuk berkolaborasi' },
     title: { en: 'Muhamad Riffa\nFaturahman', id: 'Muhamad Riffa\nFaturahman' },
     subtitle: { 

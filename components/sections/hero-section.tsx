@@ -1,11 +1,10 @@
 import Image from "next/image"
+import avatar from "@/public/avatar.webp"
 import { Download } from "lucide-react"
 import { PROFILE } from "@/data/resume"
 import { getCombinedAltText, altTexts } from "@/lib/alt-text"
 import { getT } from "@/lib/server-language"
 import { BioParagraph } from "./bio-paragraph"
-
-const GITHUB_AVATAR = "/avatar.webp"
 
 export async function HeroSection() {
   const t = await getT()
@@ -13,15 +12,9 @@ export async function HeroSection() {
   return (
     <section
       id="about"
-      className="relative pt-16 sm:pt-20 pb-16 border-b border-gray-200 dark:border-gray-800 overflow-hidden"
+      className="hero-section"
     >
-      {/* CSS-only floating particles — GPU composited, zero JS */}
-      <span aria-hidden="true" className="hero-particle text-gray-300 dark:text-gray-700" style={{ width: 6, height: 6, left: '8%', bottom: '30%', animationDuration: '6s', animationDelay: '0s' }} />
-      <span aria-hidden="true" className="hero-particle text-gray-300 dark:text-gray-700" style={{ width: 4, height: 4, left: '20%', bottom: '20%', animationDuration: '8s', animationDelay: '1.5s' }} />
-      <span aria-hidden="true" className="hero-particle text-gray-400 dark:text-gray-600" style={{ width: 5, height: 5, left: '75%', bottom: '25%', animationDuration: '7s', animationDelay: '0.8s' }} />
-      <span aria-hidden="true" className="hero-particle text-gray-300 dark:text-gray-700" style={{ width: 3, height: 3, left: '88%', bottom: '40%', animationDuration: '9s', animationDelay: '2.2s' }} />
-      <span aria-hidden="true" className="hero-particle text-gray-400 dark:text-gray-600" style={{ width: 5, height: 5, left: '50%', bottom: '15%', animationDuration: '7.5s', animationDelay: '3s' }} />
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-8 sm:gap-10">
+      <div className="hero-grid">
 
         {/* Photo — above the text on mobile, to its right on desktop.
             This used to be two separate <Image priority> elements toggled with
@@ -29,49 +22,50 @@ export async function HeroSection() {
             two avatars (at two different `quality` values, so they couldn't
             even share an optimizer cache entry) and only ever painted one.
             One element + `order` gives the same layout for half the bytes. */}
-        <div className="flex justify-center sm:order-2 sm:justify-end sm:flex-shrink-0">
-          <div className="relative w-28 h-28 sm:w-56 sm:h-56">
-            <div className="absolute inset-0 rounded-full bg-gray-100 dark:bg-gray-800" />
+        <figure className="hero-portrait">
+          <div className="portrait-frame">
             <Image
-              src={GITHUB_AVATAR}
+              src={avatar}
               alt={getCombinedAltText(altTexts.profilePicture)}
               fill
-              sizes="(max-width: 640px) 7rem, 14rem"
-              className="object-cover rounded-full"
-              priority
+              sizes="(max-width: 639px) 112px, (max-width: 1023px) 220px, 280px"
+              className="portrait-image"
+              preload
               quality={80}
-              fetchPriority="high"
             />
           </div>
-        </div>
+          <figcaption className="portrait-caption"><span>Bogor, Indonesia</span><span>{t("persona.webDeveloper")}</span></figcaption>
+        </figure>
 
         {/* ── Left: text content ── */}
-        <div className="flex-1 min-w-0 text-center sm:text-left sm:order-1">
-          <p className="text-sm font-medium text-gray-500 dark:text-gray-400 uppercase tracking-widest mb-3 sm:mb-4">
+        <div className="hero-copy">
+          <p className="availability-label">
             {t("hero.availableForWork")}
           </p>
 
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight tracking-tight mb-4 sm:mb-6">
-            {t("hero.title")}
+          <h1 className="hero-title">
+            {t("hero.title").split(/\s+/).slice(0, -1).join(" ")}<br /><em>{t("hero.title").split(/\s+/).at(-1)}</em>
           </h1>
 
-          <p className="text-lg sm:text-2xl text-gray-500 dark:text-gray-300 font-light mb-5 sm:mb-6 leading-relaxed">
+          <p className="hero-subtitle">
             {t("hero.subtitle")}
           </p>
 
           <BioParagraph />
 
           {/* Links + CV button */}
-          <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row items-center sm:items-center gap-3 sm:gap-4 text-sm">
+          <div className="hero-actions">
             {/* Get my CV */}
             <a
               href={PROFILE.cv}
               download
-              className="inline-flex items-center gap-2 bg-black dark:bg-white text-white dark:text-black px-5 py-2.5 rounded-full font-medium hover:bg-gray-800 dark:hover:bg-gray-200 transition-colors flex-shrink-0"
+              className="button-primary"
             >
               <Download className="w-4 h-4" />
               {t("hero.getCV")}
             </a>
+
+            <a href="#selected-work" className="hero-work-link">{t("hero.viewWork")}</a>
 
             {/* Email */}
             <a

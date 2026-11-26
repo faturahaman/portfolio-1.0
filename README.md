@@ -2,6 +2,10 @@
 
 A modern, performant portfolio website showcasing full-stack web development projects, skills, and experience. Built with Next.js, React, and TypeScript with focus on performance, accessibility, and SEO.
 
+Selected-work content can use a Google Sheets CSV source. See
+[Google Sheets setup](docs/google-sheets.md) for configuration, publishing
+controls, bilingual columns, caching, and local fallback behavior.
+
 **🌐 Live:** [riffatur.com](https://riffatur.com)
 
 ---

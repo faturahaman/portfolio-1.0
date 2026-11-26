@@ -20,9 +20,9 @@ const nextConfig: NextConfig = {
         hostname: "raw.githubusercontent.com",
       },
     ],
-    // Cache optimized images for 1 year — entries are keyed by source URL +
-    // width + quality, so a changed source produces a different cache entry.
-    minimumCacheTTL: 31536000,
+    // Mutable remote URLs need a short TTL. Local avatars use static imports,
+    // so Next hashes their contents and caches them immutably instead.
+    minimumCacheTTL: 14400,
     formats: ["image/webp", "image/avif"],
     // Allow-list of `quality` values next/image may be asked for. Keep it tight:
     // every extra value is another variant the optimizer can be made to generate.

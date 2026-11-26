@@ -8,7 +8,6 @@ import { BadgeCheck } from 'lucide-react'
 const CARD_STYLE = {
   bg: 'bg-gray-50 dark:bg-gray-800/40',
   text: 'text-gray-500 dark:text-gray-400',
-  border: 'border-gray-200 dark:border-gray-800',
 }
 
 const MASK_GRADIENT =
@@ -65,14 +64,7 @@ export function CertificationsCarousel() {
               className="flex-shrink-0 min-w-0 basis-[85%] sm:basis-[42%] lg:basis-[30%]"
             >
               <div
-                className={`
-                  group relative flex flex-col h-full
-                  rounded-xl border px-5 py-4
-                  bg-white dark:bg-[#161616]
-                  hover:shadow-md dark:hover:shadow-black/40
-                  transition-all duration-300 cursor-grab active:cursor-grabbing
-                  ${CARD_STYLE.border}
-                `}
+                className="certification-card group relative flex flex-col h-full cursor-grab active:cursor-grabbing"
               >
                 {/* Top row: issuer badge + year */}
                 <div className="flex items-center justify-between gap-2 mb-3">
@@ -117,11 +109,8 @@ export function CertificationsCarousel() {
               key={i}
               onClick={() => emblaApi?.scrollTo(i)}
               aria-label={`Go to slide ${i + 1}`}
-              className={`rounded-full transition-all duration-300 ${
-                i === selectedIndex
-                  ? 'w-4 h-1.5 bg-gray-700 dark:bg-gray-300'
-                  : 'w-1.5 h-1.5 bg-gray-300 dark:bg-gray-600 hover:bg-gray-400 dark:hover:bg-gray-500'
-              }`}
+              className="carousel-dot"
+              aria-current={i === selectedIndex ? "true" : undefined}
             />
           ))}
         </div>
