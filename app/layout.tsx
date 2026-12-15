@@ -5,6 +5,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { LanguageProvider } from "@/lib/language-context";
 import { MotionProvider } from "@/components/motion-provider";
 import { ScrollProgressBar } from "@/components/scroll-progress-bar";
+import { PersonaSplash } from "@/components/ui/persona-splash";
 import { BASE_URL, OG_IMAGE } from "@/lib/site";
 
 // System fonts keep first paint independent of external font requests.
@@ -401,6 +402,7 @@ export default async function RootLayout({
       </head>
       <body className="min-h-full flex flex-col">
         <ScrollProgressBar />
+        <PersonaSplash />
         <LanguageProvider initialLanguage={lang}>
           <ThemeProvider
             attribute="class"
