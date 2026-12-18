@@ -9,17 +9,34 @@ export function PersonaSplash() {
 
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout>
-    const show = (event: Event) => {
+    let introTimer: ReturnType<typeof setTimeout> | undefined
+    const showLabel = (label: string) => {
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-      const label = (event as CustomEvent<string>).detail
       clearTimeout(timer)
       setTransition({ label, id: Date.now() })
       timer = setTimeout(() => setTransition(null), 950)
     }
+    const show = (event: Event) => {
+      clearTimeout(introTimer)
+      showLabel((event as CustomEvent<string>).detail)
+    }
     window.addEventListener('persona-transition', show)
+
+    try {
+      if (!sessionStorage.getItem('portfolio-intro-seen')) {
+        introTimer = setTimeout(() => {
+          try { sessionStorage.setItem('portfolio-intro-seen', '1') } catch { /* Storage can be disabled. */ }
+          showLabel('Riffatur.')
+        }, 0)
+      }
+    } catch {
+      // Navigation remains usable when storage is unavailable.
+    }
+
     return () => {
       window.removeEventListener('persona-transition', show)
       clearTimeout(timer)
+      clearTimeout(introTimer)
     }
   }, [])
 
