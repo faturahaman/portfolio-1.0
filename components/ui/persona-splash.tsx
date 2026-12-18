@@ -1,18 +1,20 @@
-﻿'use client'
+'use client'
 
 import { useEffect, useState } from 'react'
-import { DotLottieReact } from '@lottiefiles/dotlottie-react'
+
+type Transition = { label: string; id: number }
 
 export function PersonaSplash() {
-  const [visible, setVisible] = useState(false)
+  const [transition, setTransition] = useState<Transition | null>(null)
 
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout>
-    const show = () => {
+    const show = (event: Event) => {
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-      setVisible(true)
+      const label = (event as CustomEvent<string>).detail
       clearTimeout(timer)
-      timer = setTimeout(() => setVisible(false), 1800)
+      setTransition({ label, id: Date.now() })
+      timer = setTimeout(() => setTransition(null), 950)
     }
     window.addEventListener('persona-transition', show)
     return () => {
@@ -21,10 +23,14 @@ export function PersonaSplash() {
     }
   }, [])
 
-  if (!visible) return null
+  if (!transition) return null
   return (
-    <div className="persona-splash" aria-hidden="true">
-      <DotLottieReact src="/persona-splash.lottie" autoplay className="persona-splash-animation" />
+    <div key={transition.id} className="persona-splash" aria-hidden="true">
+      <div className="persona-splash-content">
+        <span className="persona-splash-caption">RIFFATUR / PORTFOLIO</span>
+        <span className="persona-splash-title">{transition.label}</span>
+        <span className="persona-splash-line" />
+      </div>
     </div>
   )
 }

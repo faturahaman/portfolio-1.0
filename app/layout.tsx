@@ -402,7 +402,6 @@ export default async function RootLayout({
       </head>
       <body className="min-h-full flex flex-col">
         <ScrollProgressBar />
-        <PersonaSplash />
         <LanguageProvider initialLanguage={lang}>
           <ThemeProvider
             attribute="class"
@@ -410,6 +409,7 @@ export default async function RootLayout({
             enableSystem
             disableTransitionOnChange={false}
           >
+            <PersonaSplash />
             <MotionProvider>{children}</MotionProvider>
           </ThemeProvider>
         </LanguageProvider>
