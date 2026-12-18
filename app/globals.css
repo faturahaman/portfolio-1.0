@@ -134,7 +134,6 @@ main section > h2.section-heading-reveal, #projects > div > h2 { font-size: 13px
 .carousel-dot::after { content: ''; height: 2px; width: 16px; background: var(--line); transition: background .2s; }
 .carousel-dot[aria-current="true"]::after { background: var(--foreground); }
 footer { border-color: var(--line) !important; }
-footer .footer-wordmark { height: clamp(120px, 20vw, 240px); margin-bottom: 20px; }
 footer a { min-height: 44px; display: inline-flex; align-items: center; }
 
 /* Only section opacity changes; child elements do not animate a second time. */
