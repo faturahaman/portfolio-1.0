@@ -45,7 +45,7 @@ export const EXPERIENCE: ExperienceEntry[] = [
       "Improved website performance to 80–95+ PageSpeed score through optimization",
       "Built 10+ custom features including authentication systems, dashboards, and API integrations",
       "Maintained 100% on-time project delivery rate",
-      "Collaborated with clients to translate requirements into scalable technical solutions",
+      "Worked with clients to understand their needs and build the features they needed",
     ],
     highlights: { 1: "80–95+ PageSpeed score", 3: "100% on-time" },
     tags: ["JavaScript", "PHP", "MySQL", "Performance", "API Integration"],

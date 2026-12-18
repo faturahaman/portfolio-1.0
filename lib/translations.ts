@@ -23,15 +23,15 @@ export const translations = {
     navSkills: { en: 'Skills', id: 'Skill' },
     navProcess: { en: 'Process', id: 'Proses' },
     // ── Hero ──
-    heroAvailable: { en: 'Available for work', id: 'Siap untuk berkolaborasi' },
+    heroAvailable: { en: 'Available for work', id: 'Terbuka untuk proyek baru' },
     heroTitle: { en: 'Muhamad Riffa\nFaturahman', id: 'Muhamad Riffa\nFaturahman' },
     heroRole: {
       en: 'Video Editor | Motion Graphic Designer | Alight Motion, After Effects & Premiere Pro',
       id: 'Video Editor | Motion Graphic Designer | Alight Motion, After Effects & Premiere Pro',
     },
     heroTagline: {
-      en: 'Results-driven video editor crafting cinematic edits, motion graphics, and scroll-stopping reels with Alight Motion, After Effects, and Premiere Pro.',
-      id: 'Video editor yang fokus pada hasil, membuat cinematic editing, motion graphic, dan reels yang menarik menggunakan Alight Motion, After Effects, dan Premiere Pro.',
+      en: 'I edit videos, from cinematic cuts to motion graphics and reels, using Alight Motion, After Effects, and Premiere Pro.',
+      id: 'Saya mengedit video, dari cinematic edit sampai motion graphic dan reels, menggunakan Alight Motion, After Effects, dan Premiere Pro.',
     },
     heroGetInTouch: { en: 'Get in touch', id: 'Hubungi Saya' },
     heroViewReel: { en: 'View showreel', id: 'Lihat Showreel' },
@@ -56,48 +56,48 @@ export const translations = {
     processTitle: { en: 'Process', id: 'Proses Kerja' },
     processBriefTitle: { en: 'Brief & Reference', id: 'Brief & Referensi' },
     processBriefDesc: {
-      en: 'We align on goals, style, references, and deliverables before a single cut.',
-      id: 'Menyamakan tujuan, gaya, referensi, dan deliverable sebelum mulai mengedit.',
+      en: 'We talk through the idea, references, and what you need before editing starts.',
+      id: 'Kita ngobrolin ide, referensi, dan kebutuhan videonya sebelum mulai edit.',
     },
     processRoughTitle: { en: 'Rough Cut', id: 'Rough Cut' },
     processRoughDesc: {
-      en: 'First assembly of the story, pacing, and structure for your review.',
-      id: 'Susunan awal cerita, pacing, dan struktur untuk kamu review.',
+      en: 'I put together a first cut so you can see how the story and pacing feel.',
+      id: 'Saya susun potongan awalnya supaya kamu bisa lihat alur dan temponya.',
     },
     processRevisionTitle: { en: 'Revision', id: 'Revisi' },
     processRevisionDesc: {
-      en: 'Motion, color, sound, and detail polishing based on your feedback.',
-      id: 'Poles motion, color, sound, dan detail berdasarkan feedback kamu.',
+      en: 'We refine the motion, color, sound, and details based on your feedback.',
+      id: 'Kita rapikan motion, warna, suara, dan detailnya dari feedback kamu.',
     },
     processDeliveryTitle: { en: 'Final Delivery', id: 'Final Delivery' },
     processDeliveryDesc: {
-      en: 'Export in the right formats for every platform, ready to publish.',
-      id: 'Export dalam format yang tepat untuk setiap platform, siap dipublikasikan.',
+      en: 'I export the finished video in the formats you need.',
+      id: 'Video final saya export sesuai format yang kamu butuhkan.',
     },
     // ── CTA ──
-    ctaSubtitle: { en: "Let's work together", id: 'Mari berkolaborasi' },
+    ctaSubtitle: { en: "Let's work together", id: 'Yuk, kerja bareng' },
     ctaHeading: { en: 'Got a video to edit?', id: 'Punya video untuk diedit?' },
     ctaDescription: {
-      en: "Reels, cinematic edits, or motion graphics — let's bring your footage to life. Get in touch!",
-      id: 'Reels, cinematic editing, atau motion graphic — mari hidupkan footage kamu. Hubungi saya!',
+      en: "Have footage or an idea you'd like to work on? Tell me about it.",
+      id: 'Punya footage atau ide yang mau digarap? Ceritain aja ke saya.',
     },
     ctaGetInTouch: { en: 'Get in touch', id: 'Hubungi Saya' },
   },
   hero: {
-    viewWork: { en: 'Explore selected work', id: 'Jelajahi karya pilihan' },
-    availableForWork: { en: 'Available for work', id: 'Siap untuk berkolaborasi' },
+    viewWork: { en: 'See my work', id: 'Lihat karya saya' },
+    availableForWork: { en: 'Available for work', id: 'Terbuka untuk proyek baru' },
     title: { en: 'Muhamad Riffa\nFaturahman', id: 'Muhamad Riffa\nFaturahman' },
     subtitle: { 
-      en: 'React & Next.js Web Developer | Full-Stack Developer | Freelance Available', 
-      id: 'Web Developer React & Next.js | Full-Stack | Freelance Tersedia' 
+      en: 'Web Developer · React, Next.js & full-stack', 
+      id: 'Web Developer · React, Next.js & full-stack' 
     },
     bioShort: {
-      en: 'Results-driven Web Developer with 1+ year of experience building modern web applications.',
-      id: 'Web Developer yang passionate membangun aplikasi web modern dengan pengalaman 1+ tahun.',
+      en: "I'm a web developer with over a year of experience building web applications.",
+      id: 'Saya web developer dengan pengalaman lebih dari satu tahun membuat aplikasi web.',
     },
     bioFull: {
-      en: 'Results-driven Web Developer with 1+ year of experience building modern web applications. Delivered 26+ projects including admin dashboards, REST APIs, CRUD systems, and responsive UIs. Earned 10+ competency certificates and recognized for strong problem-solving and building scalable apps with clean, efficient code.',
-      id: 'Web Developer yang passionate membangun aplikasi web modern dengan pengalaman 1+ tahun. Sudah mengerjakan 26+ proyek mulai dari dashboard admin, REST API, sistem CRUD, hingga UI yang responsif. Punya 10+ sertifikat kompetensi dan dikenal dengan problem-solving yang kuat serta kemampuan membangun aplikasi yang scalable dengan kode yang clean dan efisien.',
+      en: "I'm a web developer with over a year of experience building web applications. I've worked on 26+ projects, from admin dashboards and REST APIs to CRUD systems and responsive interfaces. Along the way, I've earned 10+ competency certificates.",
+      id: 'Saya web developer dengan pengalaman lebih dari satu tahun membuat aplikasi web. Sejauh ini saya sudah mengerjakan 26+ proyek, mulai dari dashboard admin dan REST API sampai sistem CRUD dan tampilan yang responsif. Saya juga punya 10+ sertifikat kompetensi.',
     },
     readMore: { en: 'Read more', id: 'Baca lebih lanjut' },
     hide: { en: 'Hide', id: 'Sembunyikan' },
@@ -154,11 +154,11 @@ export const translations = {
     title: { en: 'Certifications', id: 'Sertifikat' },
   },
   cta: {
-    subtitle: { en: "Let's work together", id: 'Mari berkolaborasi' },
-    heading: { en: "Got a project in mind?", id: 'Ada proyek yang menarik?' },
+    subtitle: { en: "Let's work together", id: 'Yuk, kerja bareng' },
+    heading: { en: "Got a project in mind?", id: 'Punya ide proyek?' },
     description: {
-      en: "I'm always interested in hearing about new projects and opportunities. Let's connect!",
-      id: 'Saya selalu tertarik mendengar tentang proyek dan peluang baru. Mari kita terhubung!',
+      en: "Tell me what you're working on. I'd love to hear about it.",
+      id: 'Lagi butuh website atau punya ide yang ingin dibuat? Ceritain aja, kita obrolin bareng.',
     },
     getInTouch: { en: 'Get in touch', id: 'Hubungi Saya' },
   },

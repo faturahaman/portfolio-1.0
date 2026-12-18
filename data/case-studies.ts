@@ -19,7 +19,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     id: 'cms',
     category: { en: 'Content platforms', id: 'Platform konten' },
-    title: { en: 'A clearer path from content to publication.', id: 'Dari konten ke publikasi, lebih sederhana.' },
+    title: { en: 'Making content easier to publish.', id: 'Bikin konten lebih mudah dipublikasikan.' },
     summary: { en: 'Government website and CMS development at DISKOMINFO Bogor City.', id: 'Pengembangan website pemerintah dan CMS di DISKOMINFO Kota Bogor.' },
     metric: '60–70%',
     metricLabel: { en: 'less time spent updating content', id: 'pengurangan waktu pembaruan konten' },
@@ -49,7 +49,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     id: 'freelance',
     category: { en: 'Freelance delivery', id: 'Proyek freelance' },
-    title: { en: 'Built around real business needs.', id: 'Dibangun untuk kebutuhan bisnis nyata.' },
+    title: { en: 'Web apps for client projects.', id: 'Aplikasi web untuk kebutuhan klien.' },
     summary: { en: 'Custom web applications, dashboards, and API integrations for freelance clients.', id: 'Aplikasi web custom, dashboard, dan integrasi API untuk klien freelance.' },
     metric: '100%',
     metricLabel: { en: 'on-time project delivery', id: 'pengiriman proyek tepat waktu' },
