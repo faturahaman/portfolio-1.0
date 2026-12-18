@@ -4,6 +4,7 @@ import { Mail } from "lucide-react"
 import { PROFILE } from "@/data/resume"
 import { getCombinedAltText, altTexts } from "@/lib/alt-text"
 import { getT } from "@/lib/server-language"
+import { ScrambleName } from "@/components/ui/scramble-name"
 
 export async function VeHero() {
   const t = await getT()
@@ -39,7 +40,7 @@ export async function VeHero() {
           </p>
 
           <h1 className="hero-title">
-            {t("videoEditor.heroTitle").split(/\s+/).slice(0, -1).join(" ")}<br /><em>{t("videoEditor.heroTitle").split(/\s+/).at(-1)}</em>
+            {t("videoEditor.heroTitle").split(/\s+/).slice(0, -1).join(" ")}<br /><ScrambleName name={t("videoEditor.heroTitle").split(/\s+/).at(-1) ?? ''} />
           </h1>
 
           <p className="hero-subtitle">

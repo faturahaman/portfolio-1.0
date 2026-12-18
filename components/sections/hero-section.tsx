@@ -5,6 +5,7 @@ import { PROFILE } from "@/data/resume"
 import { getCombinedAltText, altTexts } from "@/lib/alt-text"
 import { getT } from "@/lib/server-language"
 import { BioParagraph } from "./bio-paragraph"
+import { ScrambleName } from "@/components/ui/scramble-name"
 
 export async function HeroSection() {
   const t = await getT()
@@ -44,7 +45,7 @@ export async function HeroSection() {
           </p>
 
           <h1 className="hero-title">
-            {t("hero.title").split(/\s+/).slice(0, -1).join(" ")}<br /><em>{t("hero.title").split(/\s+/).at(-1)}</em>
+            {t("hero.title").split(/\s+/).slice(0, -1).join(" ")}<br /><ScrambleName name={t("hero.title").split(/\s+/).at(-1) ?? ''} />
           </h1>
 
           <p className="hero-subtitle">
