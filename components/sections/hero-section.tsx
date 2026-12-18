@@ -5,7 +5,7 @@ import { PROFILE } from "@/data/resume"
 import { getCombinedAltText, altTexts } from "@/lib/alt-text"
 import { getT } from "@/lib/server-language"
 import { BioParagraph } from "./bio-paragraph"
-import { ScrambleName } from "@/components/ui/scramble-name"
+import BlurText from "@/components/ui/blur-text"
 
 export async function HeroSection() {
   const t = await getT()
@@ -45,12 +45,10 @@ export async function HeroSection() {
           </p>
 
           <h1 className="hero-title">
-            {t("hero.title").split(/\s+/).slice(0, -1).join(" ")}<br /><ScrambleName name={t("hero.title").split(/\s+/).at(-1) ?? ''} />
+            {t("hero.title").split(/\s+/).slice(0, -1).join(" ")}<br /><em>{t("hero.title").split(/\s+/).at(-1)}</em>
           </h1>
 
-          <p className="hero-subtitle">
-            {t("hero.subtitle")}
-          </p>
+          <BlurText text={t("hero.subtitle")} className="hero-subtitle" delay={55} blur={5} distance={12} stepDuration={0.3} />
 
           <BioParagraph />
 

@@ -4,7 +4,7 @@ import { Mail } from "lucide-react"
 import { PROFILE } from "@/data/resume"
 import { getCombinedAltText, altTexts } from "@/lib/alt-text"
 import { getT } from "@/lib/server-language"
-import { ScrambleName } from "@/components/ui/scramble-name"
+import BlurText from "@/components/ui/blur-text"
 
 export async function VeHero() {
   const t = await getT()
@@ -40,12 +40,10 @@ export async function VeHero() {
           </p>
 
           <h1 className="hero-title">
-            {t("videoEditor.heroTitle").split(/\s+/).slice(0, -1).join(" ")}<br /><ScrambleName name={t("videoEditor.heroTitle").split(/\s+/).at(-1) ?? ''} />
+            {t("videoEditor.heroTitle").split(/\s+/).slice(0, -1).join(" ")}<br /><em>{t("videoEditor.heroTitle").split(/\s+/).at(-1)}</em>
           </h1>
 
-          <p className="hero-subtitle">
-            {t("videoEditor.heroRole")}
-          </p>
+          <BlurText text={t("videoEditor.heroRole")} className="hero-subtitle" delay={55} blur={5} distance={12} stepDuration={0.3} />
 
           <p className="max-w-xl mx-auto sm:mx-0 text-base sm:text-lg text-gray-600 dark:text-gray-300 leading-7 sm:leading-8">
             {t("videoEditor.heroTagline")}
